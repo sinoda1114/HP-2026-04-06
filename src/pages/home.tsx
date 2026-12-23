@@ -31,15 +31,13 @@ export function HomePage(): JSX.Element {
             <div class="actions">
               <a class="primary" href="#services">
                 サービス
-                <Icon name="arrow" />
               </a>
-              <TextLink href="#works">実績</TextLink>
+              <a class="primary" href="#works">
+                実績
+              </a>
             </div>
           </div>
           <Island name="hero" path="/" />
-          <a class="scroll" href="#services">
-            <Icon name="arrow" /> SCROLL
-          </a>
         </div>
       </section>
 
@@ -47,7 +45,7 @@ export function HomePage(): JSX.Element {
         <div class="sectTitle">
           <h2 lang="en">Services</h2>
           <span>サービス</span>
-          <TextLink href="/services">サービス一覧へ</TextLink>
+          <a class="textlink home-nav" href="/services">サービス一覧へ</a>
         </div>
         <div class="entries">
           <For each={services}>
@@ -74,7 +72,7 @@ export function HomePage(): JSX.Element {
               <h2 lang="en">Works</h2>
               <span>実績</span>
             </div>
-            <TextLink href="/works">すべての実績を見る</TextLink>
+            <a class="textlink home-nav" href="/works">すべての実績を表示</a>
             <ProjectsMore />
           </div>
           <div class="entries">

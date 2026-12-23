@@ -127,7 +127,7 @@ export function ProjectsJump(): JSX.Element {
 export function ProjectsMore(): JSX.Element {
   return (
     <div class="projects-more">
-      <TextLink href="/works#projects">開発したアプリを見る</TextLink>
+      <a class="textlink home-nav" href="/works#projects">開発したアプリを表示</a>
     </div>
   );
 }

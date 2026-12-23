@@ -141,14 +141,14 @@ describe("開発したアプリ", () => {
     expect(jump!.compareDocumentPosition(works.getElementById("genai")!) & FOLLOWS).toBeTruthy();
   });
 
-  it("トップの実績欄で「すべての実績を見る」の次に導線を置く", () => {
+  it("トップの実績欄で「すべての実績を表示」の次に導線を置く", () => {
     const links = [...parse("index.html").querySelectorAll("#works a")].map((link) => [
       link.textContent,
       link.getAttribute("href"),
     ]);
     expect(links).toEqual([
-      ["すべての実績を見る", "/works"],
-      ["開発したアプリを見る", "/works#projects"],
+      ["すべての実績を表示", "/works"],
+      ["開発したアプリを表示", "/works#projects"],
     ]);
   });
 });
