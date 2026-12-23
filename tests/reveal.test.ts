@@ -181,6 +181,11 @@ describe("フェードの見た目", () => {
     /@media screen and \(prefers-reduced-motion:\s*no-preference\)\{((?:[^{}]+\{[^{}]*\})+)\}/g;
   const allowed = [...css.matchAll(MOTION_ALLOWED)].map((match) => match[1]).join("");
 
+  it("下層ページの本文だけが、動きを許可した画面でフェードする", () => {
+    expect(allowed).toMatch(/main:not\(:has\(\.hero\)\)\{[^}]*animation:[^}]*page-enter/);
+    expect(css.replaceAll(MOTION_ALLOWED, "")).not.toMatch(/animation:[^}]*page-enter/);
+  });
+
   it("トップの見出し、説明文、ボタンが順にずれて現れる", () => {
     const delays = [".intro>h1", ".intro>p", ".intro>.actions"].map((selector) => {
       const rules = allowed.split("}").filter((rule) => rule.split("{")[0]?.includes(selector));

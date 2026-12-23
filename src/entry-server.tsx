@@ -19,7 +19,14 @@ export interface OutputFile {
   body: string;
 }
 
-const HYDRATION_SCRIPT = generateHydrationScript().replace(/<\/?script[^>]*>/g, "");
+// Solid の出力をそのまま配置し、CSP のハッシュには script 内の文字列だけを使う。
+const HYDRATION_MARKUP = generateHydrationScript();
+const SCRIPT_OPEN = "<script>";
+const scriptEnd = HYDRATION_MARKUP.indexOf("</script>");
+if (!HYDRATION_MARKUP.startsWith(SCRIPT_OPEN) || scriptEnd <= SCRIPT_OPEN.length) {
+  throw new Error("Solid の初期化スクリプトの形式を確認してください。");
+}
+const HYDRATION_SCRIPT = HYDRATION_MARKUP.slice(SCRIPT_OPEN.length, scriptEnd);
 
 function renderBody(page: Page): string {
   return renderToString(() => (
@@ -65,7 +72,7 @@ ${page.published ? `<meta property="article:published_time" content="${page.publ
 <link rel="icon" href="/icon.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-icon.png" sizes="180x180">
 ${assets.styles.map((href) => `<link rel="stylesheet" href="${href}">`).join("\n")}
-<script>${HYDRATION_SCRIPT}</script>
+${HYDRATION_MARKUP}
 ${assets.scripts.map((src) => `<script type="module" src="${src}"></script>`).join("\n")}`;
 }
 

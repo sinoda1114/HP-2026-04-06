@@ -23,6 +23,12 @@ const press = (key: string) =>
   document.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true }));
 
 describe("モバイルナビ", () => {
+  it("キーボードで開くと最初のリンクにフォーカスする", () => {
+    menu().focus();
+    menu().click();
+    expect(document.activeElement).toBe(nav().querySelector("a"));
+  });
+
   it("ボタンで開閉する", () => {
     expect(isOpen()).toBe(false);
     menu().click();

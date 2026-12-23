@@ -11,6 +11,7 @@ const NAV_ITEMS = [
 
 export function Header(props: { path: string }): JSX.Element {
   let menu!: HTMLButtonElement;
+  let nav!: HTMLElement;
   const [open, setOpen] = createSignal(false);
   const current = (href: string) => (props.path === href ? "page" : undefined);
 
@@ -35,7 +36,7 @@ export function Header(props: { path: string }): JSX.Element {
     <header>
       <div class="wrap head">
         <Brand />
-        <nav id="nav" aria-label="メイン" classList={{ open: open() }}>
+        <nav ref={nav} id="nav" aria-label="メイン" classList={{ open: open() }}>
           <For each={NAV_ITEMS}>
             {(item) => (
               <a href={item.href} aria-current={current(item.href)}>
@@ -55,7 +56,10 @@ export function Header(props: { path: string }): JSX.Element {
           aria-controls="nav"
           aria-expanded={open()}
           aria-label="メニュー"
-          onClick={() => setOpen((value) => !value)}
+          onClick={(event) => {
+            setOpen((value) => !value);
+            if (open() && event.detail === 0) nav.querySelector("a")?.focus();
+          }}
         >
           <i />
           <i />

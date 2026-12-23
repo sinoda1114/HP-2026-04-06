@@ -4,6 +4,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { JSDOM } from "jsdom";
 import { describe, expect, it } from "vitest";
+import { posts } from "../src/content/blog";
 
 const DIST = path.resolve(import.meta.dirname, "../dist");
 const ORIGIN = "https://www.waalsforce.com";
@@ -16,7 +17,7 @@ const PAGES = {
   "/company": "company.html",
   "/contact": "contact.html",
   "/blog": "blog.html",
-  "/blog/welcome": "blog/welcome.html",
+  ...Object.fromEntries(posts.map(({ slug }) => [`/blog/${slug}`, `blog/${slug}.html`])),
   "/privacy": "privacy.html",
   "/terms": "terms.html",
   "/legal/tokushoho": "legal/tokushoho.html",
@@ -350,8 +351,12 @@ describe("配信用ファイル", () => {
   it("robots.txt、feed.xml、llms.txt を出す", () => {
     expect(read("robots.txt")).toContain(`Sitemap: ${ORIGIN}/sitemap.xml`);
     const feed = new JSDOM(read("feed.xml"), { contentType: "text/xml" }).window.document;
-    expect(feed.querySelector("item > link")?.textContent).toBe(`${ORIGIN}/blog/welcome`);
-    expect(feed.querySelector("item > pubDate")?.textContent).toBe("Mon, 06 Apr 2026 00:00:00 GMT");
+    const items = [...feed.querySelectorAll("item")];
+    expect(items).toHaveLength(posts.length);
+    posts.forEach(({ slug, date }, index) => {
+      expect(items[index]?.querySelector("link")?.textContent).toBe(ORIGIN + "/blog/" + slug);
+      expect(items[index]?.querySelector("pubDate")?.textContent).toBe(new Date(date).toUTCString());
+    });
     for (const [, href = ""] of read("llms.txt").matchAll(/\]\((.*?)\)/g)) {
       expect(resolvesTo(new URL(href).pathname), href).toBeDefined();
     }
@@ -368,8 +373,9 @@ describe("配信用ファイル", () => {
     for (const file of htmlFiles()) {
       const doc = parse(file);
       const inline = [...doc.querySelectorAll("script:not([src])")];
-      expect(inline.length).toBeGreaterThan(0);
+      expect(inline).toHaveLength(1);
       for (const script of inline) {
+        expect(script.textContent).not.toContain("<!--xs-->");
         const hash = createHash("sha256").update(script.textContent ?? "").digest("base64");
         expect(policy).toContain(`'sha256-${hash}'`);
       }
