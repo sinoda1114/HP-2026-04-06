@@ -35,7 +35,7 @@ type Move =
   | "attach"
   | "feed"
   | "emerge"
-  | "insert"
+  | "inspect"
   | "pencil"
   | "reach-back"
   | "reach-front"
@@ -477,31 +477,39 @@ function ServerGroup(): JSX.Element {
   );
 }
 
-/** 積み重ねた基盤のうち、入れ替え中の1段。 */
-function Layers(): JSX.Element {
-  const label = (z: number) => (
-    <Plane on="front" at={[0, 56, z]}>
-      <circle class="art-lamp" cx="7" cy="-4.5" r="1.7" />
-      <path class="art-text" d="M15-4.5H46" />
-    </Plane>
-  );
+/** データ基盤に虫眼鏡を当て、要件表を順に確認する。 */
+function RequirementsReview(): JSX.Element {
   return (
-    <g transform="translate(52 42)">
-      <Shadow size={[56, 56]} />
-      <Solid at={[0, 0, 0]} size={[56, 56, 9]} />
-      {label(0)}
-      <g class="art-tint">
-        <Part move="insert">
-          <Solid at={[18, 0, 9]} size={[56, 56, 9]} />
-        </Part>
+    <>
+      <g transform="translate(16 79)">
+        <path class="art-shadow" d="M-9 3L46 35L59 28L4-4Z" />
+        <Slab at={[0, 0, 0]} outline={rectangle(52, 66)} depth={4} />
+        <Plane on="front" at={[0, 0, 0]}>
+          <path class="art-top" d="M4-61H48V-5H4Z" />
+          <path class="art-accent" d="M16-68H36V-56H16Z" />
+          <path class="art-title" d="M11-46H40" />
+          <path class="art-text" d="M25-32H41M25-17H38" />
+          <Part move="pop" step={2}>
+            <path class="art-title" d="M10-33L14-29L21-37" />
+          </Part>
+          <Part move="pop" step={4}>
+            <path class="art-title" d="M10-18L14-14L21-22" />
+          </Part>
+        </Plane>
       </g>
-      <Part move="lift" step={3}>
-        <Solid at={[0, 0, 18]} size={[56, 56, 9]} />
-        {label(18)}
-        <Cylinder at={[28, 28, 27]} radius={13} height={7} />
-        <Cylinder at={[28, 28, 34]} radius={13} height={7} />
+      <g transform="translate(86 75)">
+        <ellipse class="art-shadow" cx="-3" cy="4" rx="25" ry="13" />
+        <For each={[0, 13, 26]}>
+          {(z) => <Cylinder at={[0, 0, z]} radius={18} height={13} />}
+        </For>
+      </g>
+      <Part move="inspect">
+        <path class="art-handle-edge" d="M88 84L104 100" />
+        <path class="art-handle" d="M90 83L106 99" />
+        <circle class="art-glass" cx="78" cy="72" r="17" />
+        <path class="art-glint" d="M67 68Q70 60 78 60" />
       </Part>
-    </g>
+    </>
   );
 }
 
@@ -589,7 +597,7 @@ const MOTIFS: Record<WorkMotif, () => JSX.Element> = {
   hub: Hub,
   database: Database,
   serverGroup: ServerGroup,
-  layers: Layers,
+  requirementsReview: RequirementsReview,
   padlock: Padlock,
   laptop: Laptop,
 };

@@ -158,6 +158,23 @@ describe("リンク", () => {
   });
 });
 
+describe("サービス・実績・アプリの説明文", () => {
+  it.each([
+    ["index.html", ".service p", 3],
+    ["services.html", ".block ol li", 9],
+    ["services.html", "#development p", 2],
+    ["works.html", "article.work p", 14],
+    ["works.html", ".project-name + p", 5],
+  ] as const)("%s の %s は体言止めで簡潔にまとめる", (file, selector, count) => {
+    const descriptions = parse(file).querySelectorAll(selector);
+    expect(descriptions).toHaveLength(count);
+    for (const description of descriptions) {
+      expect(description.textContent?.trim()).toMatch(/。$/);
+      expect(description.textContent).not.toMatch(/(?:ます|ました|です|でした)。/);
+    }
+  });
+});
+
 describe("実績", () => {
   const articles = () => [...parse("works.html").querySelectorAll("article")];
 
@@ -173,6 +190,14 @@ describe("実績", () => {
         "言語モデルの選定とデータベース連携の検証",
       ].toSorted(),
     );
+  });
+
+  it("基盤刷新の事例は要件調査と検討資料の作成を示し、調査と確認を順に描く", () => {
+    const study = articles().find((a) => a.textContent?.includes("データ基盤の刷新"));
+    expect(study?.textContent).toContain("非機能要件");
+    expect(study?.textContent).toContain("検討資料");
+    expect(study?.querySelector(".art-move .art-glass")).not.toBeNull();
+    expect(study?.querySelectorAll(".art-move.art-pop")).toHaveLength(2);
   });
 
   it("金融分野の事例を実証実験として示し、導入済みと書かない", () => {
@@ -220,7 +245,7 @@ describe("実績の挿絵", () => {
 
   it("サービスの挿絵が持つ動く部品を含まない", () => {
     for (const file of ["index.html", "works.html"]) {
-      const moving = "article :is(.art-flag, .art-lens, .art-lamp-on, animate, animateTransform)";
+      const moving = "article :is(.art-flag, .art-lens, .art-cloud, animate, animateTransform)";
       expect(parse(file).querySelector(moving)).toBeNull();
     }
   });
@@ -293,10 +318,20 @@ describe("サービスの挿絵が動くきっかけ", () => {
     expect(css).toMatch(/\(prefers-reduced-motion:reduce\)\{\.pic \.art\{--on:1\}/);
   });
 
-  it("トップの3件の動く幅と速さを保つ", () => {
+  it("階段の旗と虫眼鏡の動く幅と速さを保つ", () => {
     expect(css).toMatch(/\}\.art-flag\{[^}]*\*7px\)\);transition:transform \.5s/);
     expect(css).toMatch(/\}\.art-lens\{[^}]*transition:transform \.6s/);
-    expect(css).toMatch(/\}\.art-lamp-on\{[^}]*transition:opacity \.25s/);
+  });
+
+  it.each([
+    ["index.html", 'a.service[href="/services#cloud"]'],
+    ["services.html", "#cloud .pic"],
+  ])("%s の雲は機器と接続し、最後にチェックが入る", (file, selector) => {
+    const icon = parse(file).querySelector(selector + " svg.art")!;
+    expect(icon.querySelectorAll(".art-cloud-node")).toHaveLength(3);
+    expect(icon.querySelectorAll("path.art-cloud-flow")).toHaveLength(3);
+    expect(icon.querySelector(".art-cloud path.art-cloud-check")).not.toBeNull();
+    expect(icon.querySelector(".art-lamp-on")).toBeNull();
   });
 });
 
@@ -317,6 +352,12 @@ describe("問い合わせ手段", () => {
 });
 
 describe("会社情報と法務", () => {
+  it("全ページのフッターに英語の社名で著作権を表示する", () => {
+    for (const file of htmlFiles()) {
+      expect(parse(file).querySelector("footer small")?.textContent, file).toBe("© Waalsforce Inc.");
+    }
+  });
+
   it("会社概要の項目を保つ", () => {
     const text = textOf(parse("company.html"));
     for (const value of [
