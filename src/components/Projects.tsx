@@ -36,7 +36,7 @@ const projects: readonly Project[] = [
   {
     title: "AIを使った特許検索・調査",
     name: "Patent Search Assistant",
-    body: "AIが提案する類義語や関連語から人が検索語を選び、公開特許を検索。見つけた文献から次の検索語や引用文献をたどる機能も搭載。",
+    body: "検索キーワードの類義語や関連語をAIが提案し、その中から人が検索語を選んで公開特許を検索。見つけた文献をもとに、次の検索語を探したり、引用文献をたどったりする機能も搭載。",
     note: "現在は提供していません。",
     image: "/apps/patents.png",
   },
