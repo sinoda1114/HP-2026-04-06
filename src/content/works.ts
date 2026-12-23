@@ -36,7 +36,7 @@ export const works: readonly Work[] = [
     client: "大手ITサービス企業",
     ledBy: "company",
     title: "生成AI推進チームへの技術支援",
-    body: "Microsoft Copilot、Dify、Amazon Bedrockの活用に関する社内推進チームからの技術相談に対応。",
+    body: "Microsoft Copilot、Dify、Amazon Bedrockの活用について、社内推進チームからの技術相談に対応。",
   },
   {
     service: "genai",
@@ -68,7 +68,7 @@ export const works: readonly Work[] = [
     client: "大手外資系食品メーカー",
     ledBy: "representative",
     title: "生成AIへの指示文の設計",
-    body: "生成AIのプロンプトエンジニアリングを担当。",
+    body: "生成AIのプロンプトエンジニアリング（指示文の設計）を担当。",
   },
   {
     service: "agent",
@@ -85,7 +85,7 @@ export const works: readonly Work[] = [
     client: "大手広告代理店グループ",
     ledBy: "company",
     title: "素材の自動タグ付けと検索の検証",
-    body: "自動タグ付けの対象機能を絞り、要件定義から設計・実装・検証までを担当。Azure上では、画像と文章を組み合わせて資料を検索する仕組みを試作・検証。",
+    body: "自動タグ付けシステムの課題整理とMVPの定義から、要件定義・設計・実装・検証までを担当。実装・検証にはClaude Codeを活用。別途、Azure上で画像と文章を組み合わせた検索のPoC環境を構築・検証。",
     featured: true,
   },
   {
@@ -102,7 +102,7 @@ export const works: readonly Work[] = [
     client: "ヘルスケア系IT企業",
     ledBy: "company",
     title: "検索と外部機能を組み合わせる技術検証",
-    body: "Amazon Bedrockで、資料の検索に基づく回答と、エージェントによる外部機能の呼び出しを検証。GPTsの検証も担当。",
+    body: "Amazon Bedrockで、資料の検索に基づく回答と、AIエージェントによる外部機能の呼び出しを検証。GPTsの検証も担当。",
   },
   {
     service: "agent",
@@ -143,6 +143,6 @@ export const works: readonly Work[] = [
     client: "ITスタートアップ",
     ledBy: "company",
     title: "チャットボット開発とAWSの運用",
-    body: "Difyで資料を検索して回答するチャットボットを開発。AWSの運用・保守とコストの見直しも担当。",
+    body: "資料を検索して回答するチャットボットをDifyで開発。AWSの運用・保守とコストの見直しも担当。",
   },
 ];
