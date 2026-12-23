@@ -40,10 +40,7 @@ export function WorkArticle(props: { work: Work }): JSX.Element {
     <article class="work">
       <WorkIcon motif={props.work.motif} />
       <div>
-        <b>
-          {props.work.client}
-          {props.work.ledBy === "representative" ? "｜代表の担当事例" : ""}
-        </b>
+        <b>{props.work.client}</b>
         <h3>{props.work.title}</h3>
         <p>{props.work.body}</p>
       </div>
