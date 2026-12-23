@@ -92,7 +92,7 @@ export function Footer(): JSX.Element {
           <a href="/terms">利用規約</a>
           <a href="/legal/tokushoho">特定商取引法に基づく表記</a>
         </div>
-        <small lang="en">© {site.brandName}</small>
+        <small lang="en">© {site.brandName} Inc.</small>
       </div>
     </footer>
   );

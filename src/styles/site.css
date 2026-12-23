@@ -82,9 +82,6 @@ svg.art{fill:none;stroke:#6f9fc2;stroke-width:1;stroke-linejoin:round;stroke-lin
 .art-handle{stroke:var(--brand);stroke-width:4}
 .art-handle-edge{stroke:#b5d3e4;stroke-width:4}
 .art-lamp{fill:#d8ecf6;stroke:#8fb9d4}
-.art-lamp-on{fill:var(--brand);stroke:none;opacity:var(--on);transition:opacity .25s}
-.art-lamp-on:nth-of-type(4){transition-delay:.14s}
-.art-lamp-on:nth-of-type(6){transition-delay:.28s}
 .art-flag{transform:translateY(calc((1 - var(--on))*7px));transition:transform .5s cubic-bezier(.22,1,.36,1)}
 .art-lens{transform:translate(calc(var(--on)*-15px),calc(var(--on)*9px));transition:transform .6s cubic-bezier(.22,1,.36,1)}
 @media(prefers-reduced-motion:no-preference){
@@ -95,9 +92,25 @@ svg.art{fill:none;stroke:#6f9fc2;stroke-width:1;stroke-linejoin:round;stroke-lin
 @media(prefers-reduced-motion:reduce){.pic .art{--on:1}}
 .pic .art-flag{transform:translateY(calc((1 - var(--on))*12px))}
 .pic .art-flag,.pic .art-lens{transition:transform 1s cubic-bezier(.45,0,.2,1)}
-.pic .art-lamp-on{transition-duration:.4s}
-.pic .art-lamp-on:nth-of-type(4){transition-delay:.3s}
-.pic .art-lamp-on:nth-of-type(6){transition-delay:.6s}
+/* クラウドの絵。雲が上がりながら3本の線が順に届き、最後にチェックが入る。全体は --beat の8倍の長さ。
+   --linked の初期値は完成した姿の1。印刷、動きを減らす設定、JavaScript が無効な /services では1のまま動かない。 */
+.art{--linked:1;--beat:.1s}
+.pic .art{--beat:.15s}
+.art-cloud{transform:translateY(calc(var(--linked)*-14px))}
+/* 始点と終点に丸い線端が点として残らないよう、線の長さ1より少し大きくずらして隠す。 */
+.art-cloud-flow,.art-cloud-check{fill:none;stroke:var(--brand);vector-effect:none;stroke-dasharray:1 2;stroke-dashoffset:calc((1 - var(--linked))*1.02)}
+.art-cloud-flow{--order:0;stroke-width:2.8}
+.art-cloud-flow~.art-cloud-flow{--order:1}
+.art-cloud-flow~.art-cloud-flow~.art-cloud-flow{--order:2}
+.art-cloud-guide{stroke:#b4d9ed;vector-effect:none;stroke-width:3}
+.art-cloud-check{--order:5;stroke-width:4.5}
+@media screen and (prefers-reduced-motion:no-preference){
+.art{--linked:var(--on)}
+.art-cloud{transition:transform calc(var(--beat)*5) cubic-bezier(.22,1,.36,1)}
+/* 戻るときは --linked が0になり、待ち時間も0になる。 */
+.art-cloud-flow,.art-cloud-check{transition:stroke-dashoffset calc(var(--beat)*3) ease-in-out calc(var(--beat)*var(--order)*var(--linked))}
+}
+@media(scripting:none){.pic .art{--linked:1}}
 .service{grid-template-columns:68px 1fr 42px}
 .service>svg{width:68px}
 .pic{width:150px}
@@ -124,7 +137,7 @@ svg.art{fill:none;stroke:#6f9fc2;stroke-width:1;stroke-linejoin:round;stroke-lin
 .art-attach{--from:translate(15px,5px) rotate(18deg);--from-opacity:0;transform-origin:20% 50%}
 .art-feed{--from:translate(-10.4px,-6px);--from-opacity:0}
 .art-emerge{--from:translate(-20.8px,-12px)}
-.art-insert{--from:translate(13.9px,8px)}
+.art-inspect{--from:translate(12px,-31px) rotate(-22deg)}
 .art-pencil{--from:translate(-24.2px,-14px)}
 .art-reach-back{--from:scale(0);transform-origin:50% 100%}
 .art-reach-front{--from:scale(0);transform-origin:50% 0}

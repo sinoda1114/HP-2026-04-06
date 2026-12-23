@@ -21,7 +21,7 @@ const projects: readonly Project[] = [
   {
     title: "サッカーの試合日程・結果と優勝予想",
     name: "MatchFav",
-    body: "2026年サッカーワールドカップの非公式ファンサイトです。グループリーグから決勝までの日程と結果を確認でき、お気に入りのチームの試合だけに絞り込めます。優勝予想の機能もあり、日本語・英語・スペイン語・ポルトガル語・中国語の5言語に対応しています。",
+    body: "2026年サッカーワールドカップの非公式ファンサイト。グループリーグから決勝までの日程と結果を掲載。お気に入りのチームでの絞り込みや優勝予想が可能。日本語・英語・スペイン語・ポルトガル語・中国語の5言語に対応。",
     image: "/apps/matchfav.png",
     site: "https://matchfav.com/",
     featured: true,
@@ -29,27 +29,27 @@ const projects: readonly Project[] = [
   {
     title: "経費・請求書の管理",
     name: "マイ経理 for freee",
-    body: "freeeの未処理明細と自動登録ルールを確認し、条件で絞り込めます。経費の登録と定型請求書の作成も支援します。",
+    body: "freeeの未処理明細と自動登録ルールを条件で絞り込んで確認。経費の登録と定型請求書の作成にも対応。",
     note: "freeeの公式製品ではありません。",
     image: "/apps/accounting.png",
   },
   {
     title: "AIを使った特許検索・調査",
     name: "Patent Search Assistant",
-    body: "AIが検索キーワードの類義語や関連語を提案し、その中から人が選んだ語で公開特許を検索します。見つけた文献から、次の検索語や引用文献をたどれます。",
+    body: "AIが提案する類義語や関連語から人が検索語を選び、公開特許を検索。見つけた文献から次の検索語や引用文献をたどる機能も搭載。",
     note: "現在は提供していません。",
     image: "/apps/patents.png",
   },
   {
     title: "市バスの直通ルート検索",
     name: "市バスかんたん検索",
-    body: "名古屋と横浜の市バスで、出発地から目的地まで乗り換えずに行ける路線を探し、発車時刻を確認できます。停留所はお気に入りに登録できます。",
+    body: "名古屋と横浜の市バスで、出発地から目的地まで乗り換えずに行ける路線を検索。発車時刻の確認や停留所のお気に入り登録にも対応。",
     image: "/apps/bus.png",
   },
   {
     title: "AIツールの利用状況を一括表示",
     name: "AI Usage Monitor",
-    body: "Claude、Codex、Cursorの利用状況とリセット時刻を、Chrome拡張機能にまとめて表示します。",
+    body: "Claude、Codex、Cursorの利用状況とリセット時刻を一覧で確認できるChrome拡張機能。",
     image: "/apps/usage.png",
   },
 ];
@@ -137,10 +137,10 @@ export function DevelopmentSupport(): JSX.Element {
   return (
     <div id="development" class="support">
       <h3>開発チームのAI活用支援</h3>
-      <p>私たちは日々の開発でClaude Code、Codex、Cursorを使っています。</p>
+      <p>Waalsforceでは日々の開発にClaude Code、Codex、Cursorを活用。</p>
       <p>
-        チームが抱える実際の開発課題を一つ選び、実装やテストのどこでAIを使えるかを一緒に試します。
-        AIが書いたコードを別のAIで点検し、自動テストで動作を確かめ、人が変更を承認するまでの手順を整えます。
+        お客様の開発課題を一つ取り上げ、実装やテストのどこにAIを取り入れるかをチームとともに検証。
+        AIが書いたコードを別のAIでレビューし、自動テストを経て人が変更を承認するまでの手順を整備。
       </p>
       <TextLink href="/works#projects">開発したアプリを見る</TextLink>
     </div>

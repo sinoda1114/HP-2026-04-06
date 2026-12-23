@@ -70,50 +70,37 @@ function Search(): JSX.Element {
   );
 }
 
-/** ステータスランプ付きのサーバーラック。 */
-function Rack(): JSX.Element {
-  const width = 46;
-  const depth = 40;
-  const height = 68;
-  const panel = (from: number, to: number, bottom: number, up: number) =>
-    face(
-      [from, depth, bottom + up],
-      [to, depth, bottom + up],
-      [to, depth, bottom],
-      [from, depth, bottom],
-    );
-  const slot = (from: number, to: number, z: number) => line([from, depth, z], [to, depth, z]);
-  const lamp = (x: number, z: number) => {
-    const [cx, cy] = project([x, depth, z]);
-    return (
-      <>
-        <circle class="art-lamp" cx={cx} cy={cy} r="2.1" />
-        <circle class="art-lamp-on" cx={cx} cy={cy} r="2.1" />
-      </>
-    );
-  };
+/** 3台の機器からクラウドに接続し、稼働を確認する。 */
+function CloudNetwork(): JSX.Element {
+  const cloud = "M34 62C13 62 13 33 35 33C42 12 73 15 78 33C104 29 106 62 84 62Z";
+  const check = "M46 42L55 51L72 33";
+  const links = ["M21 84V78Q21 71 28 71H60", "M99 84V78Q99 71 92 71H60", "M60 98V43"];
   return (
-    <g transform="translate(57 72)">
-      <Shadow size={[width, depth]} />
-      <Solid at={[0, 0, 0]} size={[width, depth, height]} />
-      <path class="art-panel" d={panel(4, 42, 47, 16)} />
-      {lamp(10, 55)}
-      <path class="art-text" d={slot(18, 37, 57.5)} />
-      <path class="art-text" d={slot(18, 30, 52.5)} />
-      <path class="art-panel" d={panel(4, 42, 26, 17)} />
-      {lamp(10, 34.5)}
-      <path class="art-accent" d={panel(18, 37, 30.5, 8)} />
-      <path class="art-panel" d={panel(4, 42, 6, 16)} />
-      {lamp(10, 14)}
-      <path class="art-text" d={slot(18, 37, 14)} />
-    </g>
+    <>
+      <For each={[[21, 84], [99, 84], [60, 98]]}>
+        {([x, y]) => (
+          <g class="art-cloud-node" transform={`translate(${x} ${y})`}>
+            <Shadow size={[16, 16]} />
+            <Solid at={[0, 0, 0]} size={[16, 16, 8]} />
+          </g>
+        )}
+      </For>
+      <For each={links}>{(d) => <path d={d} />}</For>
+      <For each={links}>{(d) => <path class="art-cloud-flow" pathLength="1" d={d} />}</For>
+      <g class="art-cloud">
+        <path class="art-side" transform="translate(5 -3)" d={cloud} />
+        <path class="art-top" d={cloud} />
+        <path class="art-cloud-guide" d={check} />
+        <path class="art-cloud-check" pathLength="1" d={check} />
+      </g>
+    </>
   );
 }
 
 const ILLUSTRATIONS: Record<ServiceId, () => JSX.Element> = {
   genai: Stairs,
   agent: Search,
-  cloud: Rack,
+  cloud: CloudNetwork,
 };
 
 export function ServiceIcon(props: { id: ServiceId }): JSX.Element {
