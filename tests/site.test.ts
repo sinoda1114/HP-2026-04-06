@@ -106,6 +106,8 @@ describe("トップの第一画面", () => {
       ["実績", "#works"],
     ]);
     expect(hero.querySelector("button")).toBeNull();
+    expect(hero.querySelectorAll(".actions a.primary")).toHaveLength(2);
+    expect(hero.textContent).not.toContain("SCROLL");
   });
 
   it("絵のぼかしは canvas ではなく、canvas を囲む .visual に掛ける", () => {

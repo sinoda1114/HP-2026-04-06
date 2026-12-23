@@ -16,12 +16,19 @@ header{border-bottom-color:#dbe7ee99}
 .contact-link{background:var(--blue)}
 .contact-link:hover,.primary:hover{background:var(--blue-deep)}
 .primary{box-shadow:0 8px 19px #508dc81f}
+.hero .actions{gap:16px}
+.hero .actions .primary{color:var(--navy);background:#d8eef8}
+.hero .actions .primary:hover{background:#bfe2f3}
+.hero .actions .primary,.home-nav{transition:color .2s ease,background-color .2s ease,transform .2s ease}
+.hero .actions .primary:hover,.home-nav:hover{transform:translateY(-2px)}
+.block .projects-more a.textlink.home-nav{font-size:15px;font-weight:600;color:var(--navy)}
+.block .projects-more a.textlink.home-nav:hover{color:var(--blue)}
+@media(prefers-reduced-motion:reduce){.hero .actions .primary:hover,.home-nav:hover{transform:none}}
 .hero{background:linear-gradient(110deg,#fff 30%,#edf9ff)}
 .hero .blue{color:var(--brand)}
 .eyebrow,article b{color:var(--blue)}
 .eyebrow:before,.sectTitle span:before{background:var(--sky)}
 .intro p,.entries p,.note,.question,.small,dd,ol li,.about p{color:var(--text)}
-.scroll{color:var(--navy);text-shadow:0 0 6px #fff,0 0 2px #fff}
 .round{border-color:var(--sky-line)}
 #works{background:var(--sky-mist)}
 
@@ -35,14 +42,12 @@ header{border-bottom-color:#dbe7ee99}
 .intro p{max-width:44vw;text-wrap:pretty}
 .intro p .wide{display:none}
 }
-/* 狭い画面では文字の下に絵を置き、上端を消す。SCROLL は絵の上に乗るので、地の色を敷いて白で書く。 */
+/* 狭い画面では文字の下に絵を置き、上端を消す。 */
 @media(max-width:740px){
 .hero{background:#fff}
 .stage{padding-bottom:clamp(294px,84vw,440px)}
 .visual{top:auto;bottom:0;height:clamp(320px,94vw,490px);mask-image:linear-gradient(0deg,#000 69%,transparent 98%)}
 .visual canvas:not([width]){background-image:url(/city-mobile.webp)}
-.scroll{height:30px;bottom:16px;padding-inline:11px;border-radius:24px;background:#31618cb3;color:#fff;text-shadow:0 1px 6px #315e85}
-.scroll .ico{stroke:#fff}
 }
 
 /* 見出しの字間と大きさ */
