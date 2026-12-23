@@ -1,0 +1,173 @@
+/* design.css はデザイン原本の写し。本番の実ページに要る分と、配色・字間の調整をここで足す。 */
+/* --blue は白文字の背景と小さい青文字に使う。白でも --sky-wash でも 4.5:1 を超える。 */
+/* --brand と --sky は公式ロゴの2色。--brand は小さい文字には薄いので、大きな見出しと絵にだけ使う。 */
+:root{--navy:#344d60;--text:#506577;--blue:#3670a8;--blue-deep:#2f6797;--brand:#4b8dc9;--sky:#78cbe9;--sky-line:#b9dcec;--sky-wash:#eaf5fb;--sky-mist:#f4f9fc;--line:#dbe7ee}
+.sprite{position:absolute}
+.island{display:contents}
+
+/* 公式ロゴ PNG は四辺に余白があるため、原本の svg と図形の大きさがそろうように補正する */
+.brand{--mark:42px;letter-spacing:.01em}
+.brand img{width:calc(var(--mark)*1.087);height:calc(var(--mark)*.9);object-fit:cover;margin-inline:calc(var(--mark)*-.0435)}
+nav a[aria-current=page]{color:var(--blue)}
+
+/* 配色 */
+a:focus-visible,button:focus-visible{outline-color:var(--blue-deep)}
+header{border-bottom-color:#dbe7ee99}
+.contact-link{background:var(--blue)}
+.contact-link:hover,.primary:hover{background:var(--blue-deep)}
+.primary{box-shadow:0 8px 19px #508dc81f}
+.hero{background:linear-gradient(110deg,#fff 30%,#edf9ff)}
+.hero .blue{color:var(--brand)}
+.eyebrow,article b{color:var(--blue)}
+.eyebrow:before,.sectTitle span:before{background:var(--sky)}
+.intro p,.entries p,.note,.question,.small,dd,ol li,.about p{color:var(--text)}
+.scroll{color:var(--navy);text-shadow:0 0 6px #fff,0 0 2px #fff}
+.round{border-color:var(--sky-line)}
+#works{background:var(--sky-mist)}
+
+/* ヒーローの絵は文字の裏で領域の全面に敷く。原本は画面幅ごとに位置を変えるので、関係する指定をすべて上書きする。 */
+/* 文字の側は .visual のマスクで消す。中に置く絵はすべて同じ境目になる。 */
+.visual{position:absolute;inset:0 auto auto 50%;z-index:0;width:100vw;height:100%;aspect-ratio:auto;margin:0;transform:translateX(-50%);mask-image:linear-gradient(90deg,transparent 22%,#0001 36%,#000 63%)}
+/* スクリプトが無効なときも都市の完成図を表示する。 */
+.visual canvas:not([width]){background:url(/city.webp) center / 100% 100% no-repeat}
+@media(min-width:741px) and (max-width:1100px){
+.visual{mask-image:linear-gradient(90deg,transparent 30%,#0002 46%,#000 67%)}
+.intro p{max-width:44vw;text-wrap:pretty}
+.intro p .wide{display:none}
+}
+/* 狭い画面では文字の下に絵を置き、上端を消す。SCROLL は絵の上に乗るので、地の色を敷いて白で書く。 */
+@media(max-width:740px){
+.hero{background:#fff}
+.stage{padding-bottom:clamp(294px,84vw,440px)}
+.visual{top:auto;bottom:0;height:clamp(320px,94vw,490px);mask-image:linear-gradient(0deg,#000 69%,transparent 98%)}
+.visual canvas:not([width]){background-image:url(/city-mobile.webp)}
+.scroll{height:30px;bottom:16px;padding-inline:11px;border-radius:24px;background:#31618cb3;color:#fff;text-shadow:0 1px 6px #315e85}
+.scroll .ico{stroke:#fff}
+}
+
+/* 見出しの字間と大きさ */
+h2{font:400 clamp(34px,3.75vw,54px)/1.12 var(--latin);letter-spacing:.025em}
+.latin{letter-spacing:.025em;margin-inline:.02em .03em}
+.detail h1{font:400 clamp(40px,5.3vw,76px)/1.1 var(--latin);letter-spacing:.025em}
+.sectTitle span{white-space:nowrap}
+
+/* 問い合わせ帯とメールアドレス */
+#contact{background:var(--sky-wash);color:var(--navy)}
+#contact .sectTitle span{color:var(--blue)}
+#contact .sectTitle span:before{background:var(--sky)}
+#contact h3{font-size:clamp(16px,1.25vw,18px);font-weight:500}
+a[href^="mailto:"]{font-size:16px;letter-spacing:normal}
+.email{line-height:1.6;color:var(--blue);border-color:var(--sky);gap:10px;margin-top:14px;padding-block:6px}
+.email:hover{border-color:var(--blue)}
+.email .ico{width:14px;height:14px;stroke-width:1.5}
+.about .email{border-color:var(--sky);margin-block:22px 36px}
+
+/* サービスの挿絵。--on が 0 から 1 になると動く。 */
+.art{--on:0}
+svg.art{fill:none;stroke:#6f9fc2;stroke-width:1;stroke-linejoin:round;stroke-linecap:round;overflow:visible}
+.art *{vector-effect:non-scaling-stroke}
+.art-top{fill:#fdfeff}
+.art-front{fill:#eef7fb}
+.art-side{fill:#d3e8f3}
+.art-shadow{fill:#e6f2f8;stroke:none}
+.art-panel{fill:#fbfdfe;stroke:#a3c5da}
+.art-text{stroke:#a9cbdf}
+.art-title,.art-handle,.art-handle-edge{vector-effect:none}
+.art-title{stroke:var(--brand);stroke-width:2.4}
+.art-accent{fill:#a5d9ee;stroke:var(--brand)}
+.art-pole{stroke:var(--brand);stroke-width:1.5}
+.art-glass{fill:#d8eff9;fill-opacity:.62;stroke:var(--brand);stroke-width:1.5}
+.art-rim{stroke:#9cc3dc}
+.art-glint{stroke:#fff;stroke-width:1.5}
+.art-handle{stroke:var(--brand);stroke-width:4}
+.art-handle-edge{stroke:#b5d3e4;stroke-width:4}
+.art-lamp{fill:#d8ecf6;stroke:#8fb9d4}
+.art-lamp-on{fill:var(--brand);stroke:none;opacity:var(--on);transition:opacity .25s}
+.art-lamp-on:nth-of-type(4){transition-delay:.14s}
+.art-lamp-on:nth-of-type(6){transition-delay:.28s}
+.art-flag{transform:translateY(calc((1 - var(--on))*7px));transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.art-lens{transform:translate(calc(var(--on)*-15px),calc(var(--on)*9px));transition:transform .6s cubic-bezier(.22,1,.36,1)}
+@media(prefers-reduced-motion:no-preference){
+.service:hover .art,.service:focus-visible .art{--on:1}
+}
+/* /services の大きな絵は、play-once.ts が is-played を付けると約1秒で1回動く。動きを減らす設定では動いたあとの姿で止める。 */
+.pic.is-played .art{--on:1}
+@media(prefers-reduced-motion:reduce){.pic .art{--on:1}}
+.pic .art-flag{transform:translateY(calc((1 - var(--on))*12px))}
+.pic .art-flag,.pic .art-lens{transition:transform 1s cubic-bezier(.45,0,.2,1)}
+.pic .art-lamp-on{transition-duration:.4s}
+.pic .art-lamp-on:nth-of-type(4){transition-delay:.3s}
+.pic .art-lamp-on:nth-of-type(6){transition-delay:.6s}
+.service{grid-template-columns:68px 1fr 42px}
+.service>svg{width:68px}
+.pic{width:150px}
+
+/* 実績の絵。狭い画面では社名と題の左に置き、本文は全幅に保つ。 */
+.work{display:grid;grid-template-columns:84px 1fr;column-gap:30px;align-items:start}
+.work>svg{width:84px}
+.art-tint .art-top{fill:#d9f0f9}
+.art-tint .art-front{fill:#a5d9ee}
+.art-tint .art-side{fill:#86c3e2}
+.art-tint{stroke:var(--brand)}
+.art-ink{stroke:var(--brand);stroke-width:1.5}
+.art-shade{fill:#d3e8f3;stroke:none}
+.art-hole{fill:#b9d9ea}
+/* 実績の絵の動き。部品がいっせいに --from の姿へ離れ、--step の順に元の姿へ戻る。静止した姿は常に完成した絵。 */
+@keyframes art-leave{to{transform:var(--from);opacity:var(--from-opacity)}}
+@keyframes art-arrive{from{transform:var(--from);opacity:var(--from-opacity)}to{transform:none;opacity:1}}
+.art-move{--from-opacity:1;--step:0;transform-box:fill-box;transform-origin:50% 50%}
+.art-rise{--from:translateY(calc(100% + 3px))}
+.art-lift{--from:translateY(-9px)}
+.art-pop{--from:scale(.4);--from-opacity:0}
+.art-speak{--from:translateY(5px) scale(.7);--from-opacity:0;transform-origin:50% 100%}
+.art-write{--from:scaleX(0);transform-origin:0 50%}
+.art-attach{--from:translate(15px,5px) rotate(18deg);--from-opacity:0;transform-origin:20% 50%}
+.art-feed{--from:translate(-10.4px,-6px);--from-opacity:0}
+.art-emerge{--from:translate(-20.8px,-12px)}
+.art-insert{--from:translate(13.9px,8px)}
+.art-pencil{--from:translate(-24.2px,-14px)}
+.art-reach-back{--from:scale(0);transform-origin:50% 100%}
+.art-reach-front{--from:scale(0);transform-origin:50% 0}
+.art-turn{--from:rotate(-90deg)}
+.art-step-1{--step:1}
+.art-step-2{--step:2}
+.art-step-3{--step:3}
+.art-step-4{--step:4}
+.art-step-5{--step:5}
+@media screen and (prefers-reduced-motion:no-preference){
+.work:not(.is-waiting)>.is-played .art-move{animation:art-leave .25s ease-in-out forwards,art-arrive .6s cubic-bezier(.3,.8,.3,1) calc(.25s + var(--step)*.12s) forwards}
+}
+
+.nowrap{white-space:nowrap}
+.detail h1.ja{font:600 clamp(30px,3.6vw,52px)/1.45 var(--jp);letter-spacing:.01em;text-wrap:balance}
+.detail time,.entries time{display:block;color:var(--blue);font:500 13px/1.6 var(--latin);letter-spacing:.08em;margin-bottom:8px}
+.page-body{max-width:900px;padding-block:48px clamp(76px,7.6vw,120px)}
+.page-body>dl{border-top:1px solid var(--line)}
+.prose a{color:var(--blue);text-decoration:underline;text-underline-offset:.2em}
+.page-body>.textlink{margin-top:32px}
+.entries h2 a:hover{color:var(--blue)}
+
+.prose{color:var(--text);overflow-wrap:anywhere}
+.prose p+p{margin-top:1em}
+.prose h2{color:var(--navy);margin:48px 0 14px;max-width:none}
+.prose>h2:first-child{margin-top:0}
+.prose h3{color:var(--navy);margin:32px 0 10px}
+.prose ul{margin:0;padding-left:1.3em}
+.prose ol{list-style:decimal;padding-left:1.6em}
+.prose ol li{display:list-item;padding:0}
+.prose ol li:before{content:none}
+.prose dd ul{padding-left:1.2em}
+
+@media(max-width:900px){.brand{--mark:34px}.sectTitle{flex-wrap:wrap;gap:6px 20px}.pic{width:110px}.page-body{padding-block:34px 64px}}
+@media(max-width:740px){.brand{--mark:30px}.service{grid-template-columns:48px 1fr 32px}.service>svg{width:48px;stroke-width:.75}.pic{width:96px}.work{grid-template-columns:56px 1fr;column-gap:16px}.work>svg{width:56px;stroke-width:.75;grid-row:1/3}.work>div{display:contents}.work p{grid-column:1/-1}.work b{align-self:end}.page-body{padding-block:28px 48px}.prose h2{margin-top:36px}}
+
+/* 実績の題が「チー／ム」のように語の途中で折り返すのを防ぐ。非対応ブラウザは元の折り返しのまま。 */
+@supports(word-break:auto-phrase){.work h3{word-break:auto-phrase}}
+
+/* JavaScript を無効にしたスマホでも各ページへ移動できるようにする。 */
+@media (max-width:900px) and (scripting:none){
+  #menu{display:none}
+  .head{height:auto;min-height:64px;flex-wrap:wrap;padding-block:10px}
+  #nav{display:flex;position:static;order:1;width:100%;justify-content:space-between;gap:4px;padding:0;box-shadow:none}
+  #nav a{font-size:13px;padding:8px 0;border:0}
+}

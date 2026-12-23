@@ -1,0 +1,16 @@
+/* 本文は既定で見えている。隠すのは、動きを減らす設定でない画面表示のときだけ（印刷では隠さない）。 */
+/* from だけを書き、終わったら filter や transform を残さず元の見た目に戻す。 */
+@keyframes page-enter{from{opacity:0}}
+@keyframes intro-clear{from{opacity:0;filter:blur(8px);transform:translateY(14px)}}
+@keyframes group-rise{from{opacity:0;transform:translateY(16px)}}
+@media screen and (prefers-reduced-motion:no-preference){
+/* 下層ページはヘッダーを残し、本文だけをフェードインする。 */
+main:not(:has(.hero)){animation:page-enter .36s ease-out backwards}
+/* トップの文字。JS を待たずに始める。 */
+.intro>h1,.intro>p,.intro>.actions{animation:intro-clear .8s ease-out backwards}
+.intro>p{animation-delay:.15s}
+.intro>.actions{animation-delay:.3s}
+/* スクロールで見えるまとまり。reveal.ts が印を付け替える。 */
+.is-waiting{opacity:0}
+.is-revealed{animation:group-rise .5s ease-out backwards}
+}
