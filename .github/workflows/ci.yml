@@ -1,4 +1,3 @@
-# 標準CI呼び出し（実体: https://github.com/sinoda1114/ci-standard）
 name: CI
 
 on:
@@ -6,9 +5,10 @@ on:
   push:
     branches: [main]
 
+# PR は最新の変更だけを検査し、本番デプロイは途中で打ち切らない。
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
@@ -16,4 +16,54 @@ permissions:
 jobs:
   ci:
     uses: sinoda1114/ci-standard/.github/workflows/node-ci.yml@main
-    secrets: inherit
+    with:
+      node-version: "24"
+
+  deploy:
+    needs: ci
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: cloudflare-production
+      url: https://www.waalsforce.com/
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run build
+
+      - name: 古い実行の再試行で本番を上書きしない
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          latest=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')
+          if [[ "$latest" != "$GITHUB_SHA" ]]; then
+            echo "::error::main が更新されています。最新の実行を確認してください。"
+            exit 1
+          fi
+
+      - name: Cloudflare Pages に公開
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          ./node_modules/.bin/wrangler pages deploy dist --project-name waalsforce-hp --branch main --commit-hash "$GITHUB_SHA"
+
+      - name: 本番のトップページとビルド結果を照合
+        run: |
+          for attempt in {1..6}; do
+            if curl -fsS --max-time 15 https://www.waalsforce.com/ -o "$RUNNER_TEMP/live.html" &&
+               cmp -s dist/index.html "$RUNNER_TEMP/live.html"; then
+              exit 0
+            fi
+            echo "反映待ち ($attempt/6)"
+            sleep 10
+          done
+          echo "::error::本番のHTMLが今回のビルドと一致しません。"
+          exit 1

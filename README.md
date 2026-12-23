@@ -20,7 +20,7 @@ npm run dev
 | `npm test` | ビルドしてから全テストを実行 |
 | `npm run typecheck` / `npm run lint` | 型検査 / lint |
 
-環境変数は使いません。
+サイトの開発とビルドに環境変数は不要です。
 
 ## ブログ
 
@@ -52,35 +52,34 @@ draft: false
 
 ## Cloudflare Pages への配信
 
-配信先はドメインを管理するアカウントの Pages プロジェクト `waalsforce-hp` です。
-Direct Upload を使用します。Git の push では Pages は更新されません。
-デザインの決定内容は [引き継ぎ記録](docs/plans/2026-12-23-design-handoff.md) にあります。
+[本番サイト](https://www.waalsforce.com/) は Cloudflare Pages の `waalsforce-hp` で配信します。
+[デザイン決定記録](docs/plans/2026-12-23-design-handoff.md) にページの仕様をまとめています。
 
-- Node.js は 22.22.2 以上です。
-- ビルド結果は `dist/` です。会話記録や作業ディレクトリは配信しません。
-- `npm test` はテスト用に出力を作り直します。公開用の `npm run build` は必ずテストの後に実行します。
+1. PRでは[共通CI](https://github.com/sinoda1114/ci-standard/blob/main/.github/workflows/node-ci.yml)が型検査、lint、テスト、ビルド、依存関係の監査を行います。PRの作成や更新では本番に公開しません。
+2. PRを `main` にマージすると、[GitHub Actions](https://github.com/sinoda1114/HP-2026-04-06/actions/workflows/ci.yml)が同じCIを実行します。成功した場合に限り、公開用の `dist/` を作り直し、Wranglerで直接アップロードします。VercelのGit自動配信は `vercel.json` で無効にしています。
+3. 公開後は本番トップページのHTMLと今回のビルド結果を照合します。照合の失敗は自動ロールバックを意味しません。問題があればCloudflareで公開中の版を確認してください。
 
-```sh
-npm ci
-npm run lint
-npm run typecheck
-npm test
-npm run build
-```
+### 公開先の確認
 
-複数の Cloudflare アカウントがある場合は、対象アカウントを `CLOUDFLARE_ACCOUNT_ID` で指定します。
-以下は確認用デプロイと本番デプロイの各コマンドです。本番は確認用URLでの検証後に実施します。
+Cloudflareの「Workers & Pages」で `waalsforce-hp` を選びます。
+「デプロイ」には公開したコミットが、「カスタムドメイン」には下記の2件が表示されます。
 
-```sh
-wrangler pages deploy dist --project-name waalsforce-hp --branch preview
-```
+| 名前 | 宛先 | 用途 |
+| --- | --- | --- |
+| www.waalsforce.com | waalsforce-hp.pages.dev（DNSのみ） | 本番サイトの配信 |
+| waalsforce.com | waalsforce-hp.pages.dev（プロキシ済み） | パスとクエリを維持してwww付きへ307転送 |
 
-```sh
-wrangler pages deploy dist --project-name waalsforce-hp --branch main
-```
+両方のレコードが必要です。通常の更新でDNSを編集する必要はありません。
+MX・SPF・DKIMなどのメール用レコードは維持します。
 
-正規URLは https://www.waalsforce.com/ です。www なしの転送は Cloudflare のリダイレクトルールで管理します。
-通常の更新で DNS を編集する必要はありません。MX・SPF・DKIM などのメール用レコードは維持します。
+### 運用設定
+
+GitHubのEnvironment `cloudflare-production` は `main` ブランチからだけ利用できます。
+公開ステップは同環境の `CLOUDFLARE_ACCOUNT_ID` と `CLOUDFLARE_API_TOKEN` を参照します。
+トークンの権限は対象アカウントのCloudflare Pages編集に限定します。
+
+再実行する場合はActionsで `main` の最新の実行を選びます。旧コミットの再実行による上書きは防止しています。
+ローカルで確認する場合も `npm test` が出力を作り直すため、公開用の `npm run build` はテスト後に実行します。
 
 `_headers` に Content-Security-Policy を含めています。
 Cloudflare Web Analytics など外部のスクリプトを使う場合は、`src/entry-server.tsx` の許可先に追加してください。
