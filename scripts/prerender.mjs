@@ -9,6 +9,9 @@ const viteMetadata = path.join(dist, ".vite");
 
 const manifest = JSON.parse(await readFile(path.join(viteMetadata, "manifest.json"), "utf8"));
 const entry = manifest["src/entry-client.tsx"];
+if (!entry?.file || !Array.isArray(entry.css) || entry.css.length === 0) {
+  throw new Error("Viteのマニフェストに src/entry-client.tsx のJSまたはCSSがありません。");
+}
 const { renderSite } = await import(pathToFileURL(path.join(serverBuild, "entry-server.js")).href);
 
 const files = renderSite({
