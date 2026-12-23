@@ -1,30 +1,32 @@
-Next.js（App Router）+ Tailwind CSS + HeroUI で構築したコーポレートサイトです。Vercel へのデプロイを想定しています。
+# Waalsforce コーポレートサイト
+
+SolidJS + TypeScript で書き、ビルド時に静的 HTML へ変換するコーポレートサイトです。
+配信先は Cloudflare Pages です。
 
 ## 開発
 
+Node.js 22.22.2 以上を使います。
+
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-[http://localhost:3000](http://localhost:3000) を開きます。
+| コマンド | 内容 |
+| --- | --- |
+| `npm run dev` | 開発サーバー（http://localhost:5173） |
+| `npm run build` | `dist/` に静的ファイルを出力 |
+| `npm run preview` | `dist/` を Cloudflare Pages に近い規則で配信（http://localhost:4173） |
+| `npm test` | ビルドしてから全テストを実行 |
+| `npm run typecheck` / `npm run lint` | 型検査 / lint |
 
-## 環境変数
-
-`.env.example` を `.env.local` にコピーし、値を設定してください。
-
-| 変数 | 説明 |
-|------|------|
-| `NEXT_PUBLIC_SITE_URL` | 本番の正規 URL（末尾スラッシュなし）。`https://www.waalsforce.com` |
-| `RESEND_API_KEY` | Resend の API キー |
-| `CONTACT_TO_EMAIL` | フォーム送信の受信先（省略時は `shinoda.y@waalsforce.com`） |
-| `CONTACT_FROM_EMAIL` | Resend で検証済みの送信元メール（**必須**） |
-
-お問い合わせフォームは `RESEND_API_KEY` と `CONTACT_FROM_EMAIL` が揃っていないと送信できません。
+環境変数は使いません。
 
 ## ブログ
 
-`content/blog/` に `.mdx` ファイルを追加します。フロントマター例:
+`content/blog/` に `.md` または `.mdx` を追加します。
+本文は Markdown として変換します。
+`.mdx` でも JSX と `import` は使えません。
 
 ```yaml
 ---
@@ -35,48 +37,53 @@ draft: false
 ---
 ```
 
-`draft: true` の記事は一覧・静的生成から除外されます。
+`title`、`date`、`description` は必須です。
+`draft: true` の記事は出力されません。
 
-## 主要ルート
+## ページ
 
-- `/` トップ
-- `/company` `/services` `/works`
-- `/blog` `/blog/[slug]`
-- `/contact` お問い合わせ（Resend）
+- `/` `/services` `/works` `/company` `/contact`
+- `/blog` `/blog/<slug>`
 - `/privacy` `/terms` `/legal/tokushoho`
+- `/profile`（トップへ 307 で転送）
 - `/sitemap.xml` `/robots.txt` `/feed.xml` `/llms.txt`
 
-## Vercel への接続
+問い合わせはメールだけで受け付けます。
 
-1. 本リポジトリを GitHub（など）に push する。
-2. [Vercel](https://vercel.com) で New Project → リポジトリをインポート。
-3. Framework Preset は Next.js のまま。Root Directory はプロジェクトルート。
-4. Environment Variables に上記 `.env.example` と同じキーを登録（Production / Preview 必要に応じて）。
-5. Deploy を実行。
+## Cloudflare Pages への配信
 
-### カスタムドメイン（Cloudflare DNS）
+配信先はドメインを管理するアカウントの Pages プロジェクト `waalsforce-hp` です。
+Direct Upload を使用します。Git の push では Pages は更新されません。
+デザインの決定内容は [引き継ぎ記録](docs/plans/2026-12-23-design-handoff.md) にあります。
 
-- Vercel プロジェクトの **Settings → Domains** で `www.waalsforce.com`（および必要なら `waalsforce.com`）を追加する。
-- Cloudflare の DNS で、Vercel が示す **CNAME**（例: `cname.vercel-dns.com`）または **A レコード** に合わせて設定する。
-- **既存の MX レコード（メール受信）は変更しない**こと。サイト用の A/CNAME のみを Vercel 向けに更新する。
-- `waalsforce.com` と `www.waalsforce.com` のどちらを正とするか決め、Vercel の **Redirect** でもう一方へ 301 する（重複インデックス防止）。
+- Node.js は 22.22.2 以上です。
+- ビルド結果は `dist/` です。会話記録や作業ディレクトリは配信しません。
+- `npm test` はテスト用に出力を作り直します。公開用の `npm run build` は必ずテストの後に実行します。
 
-### 旧 Cloudflare Pages からの切替
-
-- 旧ホストで提供していた URL から新サイトへ **301 リダイレクト** を設定できる場合は設定する。
-- 公開後、Google Search Console で **sitemap**（`https://www.waalsforce.com/sitemap.xml`）を再送信する。
-
-### Resend（本番）
-
-1. Resend で `waalsforce.com` ドメインを追加し、DNS に表示される **SPF / DKIM** を Cloudflare に登録する。
-2. `CONTACT_FROM_EMAIL` には検証済みドメイン上のアドレス（例: `お問い合わせ <noreply@waalsforce.com>`）を使う。
-
-## ビルド
-
-```bash
+```sh
+npm ci
+npm run lint
+npm run typecheck
+npm test
 npm run build
-npm start
 ```
+
+複数の Cloudflare アカウントがある場合は、対象アカウントを `CLOUDFLARE_ACCOUNT_ID` で指定します。
+以下は確認用デプロイと本番デプロイの各コマンドです。本番は確認用URLでの検証後に実施します。
+
+```sh
+wrangler pages deploy dist --project-name waalsforce-hp --branch preview
+```
+
+```sh
+wrangler pages deploy dist --project-name waalsforce-hp --branch main
+```
+
+正規URLは https://www.waalsforce.com/ です。www なしの転送は Cloudflare のリダイレクトルールで管理します。
+通常の更新で DNS を編集する必要はありません。MX・SPF・DKIM などのメール用レコードは維持します。
+
+`_headers` に Content-Security-Policy を含めています。
+Cloudflare Web Analytics など外部のスクリプトを使う場合は、`src/entry-server.tsx` の許可先に追加してください。
 
 ## ライセンス
 

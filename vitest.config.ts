@@ -1,18 +1,16 @@
-import path from "node:path";
-import react from "@vitejs/plugin-react";
-import { defineConfig } from "vitest/config";
+import solid from "vite-plugin-solid";
+import { configDefaults, defineConfig } from "vitest/config";
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [solid()],
   test: {
     environment: "jsdom",
-    setupFiles: ["./vitest.setup.ts"],
-    include: ["**/*.{test,spec}.{ts,tsx}"],
-    exclude: ["node_modules", ".next"],
-  },
-  resolve: {
-    alias: {
-      "@": path.resolve(__dirname, "."),
-    },
+    include: ["tests/**/*.test.{ts,tsx}"],
+    globalSetup: ["./tests/build-site.ts"],
+    // site.test.ts は dist/ を読むので、import の依存関係だけでは --changed の対象に入らない。
+    forceRerunTriggers: [
+      ...configDefaults.forceRerunTriggers,
+      "**/{src,content,public,scripts}/**",
+    ],
   },
 });
