@@ -55,10 +55,25 @@ jobs:
         run: |
           ./node_modules/.bin/wrangler pages deploy dist --project-name waalsforce-hp --branch main --commit-hash "$GITHUB_SHA"
 
-      - name: 本番のトップページとビルド結果を照合
+          api="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/waalsforce-hp"
+          for attempt in {1..6}; do
+            if curl -fsS --max-time 15 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$api" |
+               jq -e --arg sha "$GITHUB_SHA" '.result.canonical_deployment |
+                 .environment == "production" and .latest_stage.status == "success" and
+                 .deployment_trigger.metadata.commit_hash == $sha' > /dev/null; then
+              exit 0
+            fi
+            echo "本番デプロイの確認待ち ($attempt/6)"
+            sleep 10
+          done
+          echo "::error::今回のコミットの本番デプロイを確認できません。"
+          exit 1
+
+      # 独自ドメイン側のボット対策を緩めず、Pages の本番URLで照合する。
+      - name: Pages のトップページとビルド結果を照合
         run: |
           for attempt in {1..6}; do
-            if curl -fsS --max-time 15 https://www.waalsforce.com/ -o "$RUNNER_TEMP/live.html" &&
+            if curl -fsS --max-time 15 https://waalsforce-hp.pages.dev/ -o "$RUNNER_TEMP/live.html" &&
                cmp -s dist/index.html "$RUNNER_TEMP/live.html"; then
               exit 0
             fi

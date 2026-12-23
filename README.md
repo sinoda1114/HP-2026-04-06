@@ -57,7 +57,7 @@ draft: false
 
 1. PRでは[共通CI](https://github.com/sinoda1114/ci-standard/blob/main/.github/workflows/node-ci.yml)が型検査、lint、テスト、ビルド、依存関係の監査を行います。PRの作成や更新では本番に公開しません。
 2. PRを `main` にマージすると、[GitHub Actions](https://github.com/sinoda1114/HP-2026-04-06/actions/workflows/ci.yml)が同じCIを実行します。成功した場合に限り、公開用の `dist/` を作り直し、Wranglerで直接アップロードします。VercelのGit自動配信は `vercel.json` で無効にしています。
-3. 公開後は本番トップページのHTMLと今回のビルド結果を照合します。照合の失敗は自動ロールバックを意味しません。問題があればCloudflareで公開中の版を確認してください。
+3. 公開後はPagesの本番デプロイのコミットと公開状態をAPIで確認し、Pagesの配信URLでトップページのHTMLも照合します。照合の失敗は自動ロールバックを意味しません。問題があればCloudflareで公開中のバージョンを確認してください。
 
 ### 公開先の確認
 
@@ -66,7 +66,7 @@ Cloudflareの「Workers & Pages」で `waalsforce-hp` を選びます。
 
 | 名前 | 宛先 | 用途 |
 | --- | --- | --- |
-| www.waalsforce.com | waalsforce-hp.pages.dev（DNSのみ） | 本番サイトの配信 |
+| www.waalsforce.com | waalsforce-hp.pages.dev（プロキシ済み） | 本番サイトの配信 |
 | waalsforce.com | waalsforce-hp.pages.dev（プロキシ済み） | パスとクエリを維持してwww付きへ307転送 |
 
 両方のレコードが必要です。通常の更新でDNSを編集する必要はありません。
