@@ -178,18 +178,11 @@ describe("サービス・実績・アプリの説明文", () => {
 describe("実績", () => {
   const articles = () => [...parse("works.html").querySelectorAll("article")];
 
-  it("14件を載せ、代表の担当事例だけに区別を付ける", () => {
+  it("実績を14件掲載し、代表の担当事例というラベルを表示しない", () => {
     expect(articles()).toHaveLength(14);
-    const ledByRepresentative = articles()
-      .filter((a) => a.textContent?.includes("代表の担当事例"))
-      .map((a) => a.querySelector("h3")?.textContent);
-    expect(ledByRepresentative.toSorted()).toEqual(
-      [
-        "銀行手続きを支援するAIエージェントの実証実験",
-        "生成AIへの指示文の設計",
-        "言語モデルの選定とデータベース連携の検証",
-      ].toSorted(),
-    );
+    for (const file of ["index.html", "works.html"]) {
+      expect(parse(file).body.textContent).not.toContain("代表の担当事例");
+    }
   });
 
   it("基盤刷新の事例は要件調査と検討資料の作成を示し、調査と確認を順に描く", () => {
