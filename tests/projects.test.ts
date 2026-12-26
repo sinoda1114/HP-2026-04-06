@@ -13,7 +13,7 @@ const APPS = [
   {
     name: "MatchFav",
     title: "サッカーの試合日程・結果と優勝予想",
-    image: "/apps/matchfav.png",
+    image: "/apps/matchfav.webp",
     facts: [
       "2026年",
       "サッカーワールドカップ",
@@ -27,25 +27,25 @@ const APPS = [
   {
     name: "マイ経理 for freee",
     title: "経費・請求書の管理",
-    image: "/apps/accounting.png",
+    image: "/apps/accounting.webp",
     facts: ["未処理明細", "自動登録ルール", "経費", "定型請求書の作成", "公式製品ではありません"],
   },
   {
     name: "Patent Search Assistant",
     title: "AIを使った特許検索・調査",
-    image: "/apps/patents.png",
+    image: "/apps/patents.webp",
     facts: ["類義語や関連語", "人が", "公開特許", "引用文献", "現在は提供していません"],
   },
   {
     name: "市バスかんたん検索",
     title: "市バスの直通ルート検索",
-    image: "/apps/bus.png",
+    image: "/apps/bus.webp",
     facts: ["名古屋", "横浜", "乗り換えずに", "発車時刻", "お気に入り"],
   },
   {
     name: "AI Usage Monitor",
     title: "AIツールの利用状況を一括表示",
-    image: "/apps/usage.png",
+    image: "/apps/usage.webp",
     facts: ["Claude", "Codex", "Cursor", "リセット時刻", "Chrome拡張"],
   },
 ];
@@ -101,7 +101,7 @@ describe("開発したアプリ", () => {
       [...item.querySelectorAll("a")].map((link) => link.getAttribute("href")),
     );
     expect(links).toEqual([
-      ["/apps/matchfav.png", "https://matchfav.com/"],
+      ["/apps/matchfav.webp", "https://matchfav.com/"],
       ...APPS.slice(1).map((app) => [app.image]),
     ]);
     expect(section()?.innerHTML.match(/github|コードを見る/gi)).toBeNull();

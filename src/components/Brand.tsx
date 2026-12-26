@@ -4,7 +4,7 @@ import { site } from "../site";
 export function Brand(): JSX.Element {
   return (
     <a href="/" class="brand">
-      <img src="/favicon-source.png" alt="" width="400" height="400" />
+      <img src="/logo.webp" alt="" width="144" height="144" />
       {site.brandName}
     </a>
   );

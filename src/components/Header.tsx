@@ -10,6 +10,7 @@ const NAV_ITEMS = [
 ] as const;
 
 export function Header(props: { path: string }): JSX.Element {
+  let header!: HTMLElement;
   let menu!: HTMLButtonElement;
   let nav!: HTMLElement;
   const [open, setOpen] = createSignal(false);
@@ -19,21 +20,27 @@ export function Header(props: { path: string }): JSX.Element {
     const closeOutside = (event: MouseEvent) => {
       if (!menu.contains(event.target as Node)) setOpen(false);
     };
+    // 開いたままだと、本文へ移ったフォーカスがメニューの裏に隠れる。
+    const closeOnLeave = (event: FocusEvent) => {
+      if (!header.contains(event.target as Node)) setOpen(false);
+    };
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key !== "Escape" || !open()) return;
       setOpen(false);
       menu.focus();
     };
     document.addEventListener("click", closeOutside);
+    document.addEventListener("focusin", closeOnLeave);
     document.addEventListener("keydown", closeOnEscape);
     onCleanup(() => {
       document.removeEventListener("click", closeOutside);
+      document.removeEventListener("focusin", closeOnLeave);
       document.removeEventListener("keydown", closeOnEscape);
     });
   });
 
   return (
-    <header>
+    <header ref={header}>
       <div class="wrap head">
         <Brand />
         <nav ref={nav} id="nav" aria-label="メイン" classList={{ open: open() }}>

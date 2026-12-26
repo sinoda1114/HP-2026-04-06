@@ -56,6 +56,17 @@ describe("モバイルナビ", () => {
     expect(isOpen()).toBe(false);
   });
 
+  it("Tab でヘッダーの外へ出ると閉じ、ヘッダーの中の移動では閉じない", () => {
+    const outside = document.body.appendChild(document.createElement("button"));
+    menu().click();
+    nav().querySelector("a")!.focus();
+    document.querySelector<HTMLElement>(".contact-link")!.focus();
+    expect(isOpen()).toBe(true);
+    outside.focus();
+    expect(isOpen()).toBe(false);
+    expect(document.activeElement).toBe(outside);
+  });
+
   it("現在のページだけに aria-current を付ける", () => {
     const current = [...document.querySelectorAll('[aria-current="page"]')];
     expect(current.map((a) => a.getAttribute("href"))).toEqual(["/works"]);

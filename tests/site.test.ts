@@ -116,6 +116,19 @@ describe("トップの第一画面", () => {
   });
 });
 
+describe("ヒーローの代替画像", () => {
+  it("JavaScript が無効なときだけ読み込み、動き出す前に完成図を見せない", () => {
+    const withoutFallback = css.replaceAll(
+      /@media \(scripting:none\)( and \([^)]*\))?\{\.visual canvas\{[^}]*\}\}/g,
+      "",
+    );
+    for (const image of ["/city.webp", "/city-mobile.webp"]) {
+      expect(css).toContain(image);
+      expect(withoutFallback).not.toContain(image);
+    }
+  });
+});
+
 describe("リンク", () => {
   it("内部リンクとページ内リンクに行き先がある", () => {
     const broken: string[] = [];
@@ -382,6 +395,14 @@ describe("配信用ファイル", () => {
     const locs = [...read("sitemap.xml").matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
     const expected = Object.keys(PAGES).map((p) => (p === "/" ? ORIGIN : `${ORIGIN}${p}`));
     expect(locs.toSorted()).toEqual(expected.toSorted());
+  });
+
+  it("全ページの head から RSS フィードを見つけられる", () => {
+    for (const file of htmlFiles()) {
+      const link = parse(file).querySelector('head link[rel="alternate"]');
+      expect(link?.getAttribute("type"), file).toBe("application/rss+xml");
+      expect(link?.getAttribute("href"), file).toBe("/feed.xml");
+    }
   });
 
   it("robots.txt、feed.xml、llms.txt を出す", () => {

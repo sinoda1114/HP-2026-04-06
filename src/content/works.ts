@@ -21,7 +21,7 @@ export interface Work {
   service: ServiceId;
   motif: WorkMotif;
   client: string;
-  /** representative は代表が個人として参画した事例。会社の受注実績とは表示を分ける。 */
+  /** representative は代表が個人として参画した事例。記録用で、画面には出さない。 */
   ledBy: "company" | "representative";
   title: string;
   body: string;

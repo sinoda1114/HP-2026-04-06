@@ -69,6 +69,7 @@ ${address}
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Waalsforce - AIで未来を創造する">
 ${page.published ? `<meta property="article:published_time" content="${page.published}">\n` : ""}<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" href="/feed.xml" type="application/rss+xml" title="${site.brandName}">
 <link rel="icon" href="/icon.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-icon.png" sizes="180x180">
 ${assets.styles.map((href) => `<link rel="stylesheet" href="${href}">`).join("\n")}
